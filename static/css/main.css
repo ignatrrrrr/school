@@ -1,8 +1,299 @@
-body {
-    /* Растягиваем блок на всю высоту и ширину экрана */
-    height: 100vh; 
-    width: 100%;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-    /* Плавный переход сверху (фиолетовый) вниз (зеленый) */
+body {
+    min-height: 100vh;
+    width: 100%;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     background: linear-gradient(to bottom, #ffffff, #9b9b9b, #000000);
+    background-attachment: fixed;
+    color: #ffffff;
+}
+
+/* ================= ВЕРХНЯЯ ШАПКА И НАВБАР ================= */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    background-color: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #d0d0d0;
+    position: sticky; 
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #000000;
+}
+
+.nav-buttons {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+/* Кнопки-овалы в шапке (твоя любимая навигация) */
+.btn {
+    text-decoration: none;
+    color: #000000;
+    background-color: #f0f0f0;
+    padding: 10px 22px;
+    border-radius: 25px; /* Закруглённые овалы */
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border: 1px solid #d0d0d0;
+    display: inline-block;
+}
+
+.btn:hover {
+    background-color: #000000;
+    color: #ffffff;
+    border-color: #000000;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* ================= ОСНОВНОЙ КОНТЕЙНЕР ================= */
+.content {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+/* ================= ГЛАВНАЯ СТРАНИЦА (HOME / INDEX) ================= */
+/* Центрируем приветственный блок по середине экрана */
+.welcome-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(80vh - 80px);
+}
+
+.welcome-card {
+    background: rgba(0, 0, 0, 0.55);
+    padding: 40px;
+    border-radius: 24px; /* Закругленный блок */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    max-width: 600px;
+    width: 100%;
+}
+
+.welcome-card h1 {
+    font-size: 30px;
+    margin-bottom: 15px;
+    color: #ffffff;
+}
+
+.welcome-card p {
+    font-size: 16px;
+    color: #dddddd;
+}
+
+/* ================= ФОРМА И КАРТОЧКИ ПОСТОВ (EVENTS) ================= */
+h1, h2 {
+    color: #ffffff;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+/* Форма добавления постов */
+.event-form-card {
+    background: rgba(30, 30, 30, 0.65);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 22px; /* Скруглённые края */
+    padding: 25px;
+    margin-bottom: 40px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.event-form-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.form-input, .form-textarea {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid #ccc;
+    border-radius: 14px; /* Закруглённые инпуты */
+    padding: 12px 16px;
+    font-size: 15px;
+    font-family: inherit;
+    color: #1a1a1a;
+    transition: all 0.3s ease;
+}
+
+.form-input:focus, .form-textarea:focus {
+    outline: none;
+    background: #ffffff;
+    border-color: #666666;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.3);
+}
+
+.form-textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+
+/* Кнопка в форме */
+.btn-submit {
+    background: linear-gradient(135deg, #4a4a4a, #2b2b2b);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 25px; /* Кнопка-овал */
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.btn-submit:hover {
+    background: linear-gradient(135deg, #606060, #3b3b3b);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+}
+
+/* Карточки постов (более округлые) */
+.posts-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.post-card {
+    background: rgba(45, 45, 45, 0.75);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 20px; /* Круглые края для карточки */
+    padding: 22px 26px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.post-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.post-card h3 {
+    color: #ffffff;
+    font-size: 20px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 8px;
+}
+
+.post-card p {
+    color: #d1d1d1;
+    font-size: 15px;
+    line-height: 1.6;
+    word-break: break-word;
+}
+
+/* ================= МОБИЛЬНАЯ АДАПТАЦИЯ ================= */
+@media (max-width: 650px) {
+    .header {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px 10px;
+    }
+
+    .nav-buttons {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .btn {
+        padding: 8px 14px;
+        font-size: 14px;
+    }
+
+    .content {
+        padding: 0 12px;
+        margin: 20px auto;
+    }
+
+    .welcome-card {
+        padding: 25px 15px;
+    }
+
+    .event-form-card, .post-card {
+        padding: 18px;
+        border-radius: 16px;
+    }
+
+    .btn-submit {
+        width: 100%;
+    }
+}
+/* ================= АНИМАЦИЯ СКРЫВАЕМОЙ ФОРМЫ ================= */
+
+.events-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+/* Кнопка "+ Добавить событие" */
+.btn-toggle {
+    background: rgba(80, 80, 80, 0.75); /* Мягкий серый цвет в обычном состоянии */
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 20px;
+    padding: 10px 20px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* При наведении — уходит в глубокий тёмный/почти чёрный цвет */
+.btn-toggle:hover {
+    background: #111111; /* Тёмно-чёрный фон */
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.5);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.7);
+}
+
+/* Плавное появление и скрытие карточки */
+.event-form-card {
+    max-height: 500px;
+    opacity: 1;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    margin-bottom: 30px;
+}
+
+/* Скрытое состояние формы */
+.event-form-card.is-hidden {
+    max-height: 0;
+    opacity: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    margin-bottom: 0;
+    border-color: transparent;
+    pointer-events: none;
 }

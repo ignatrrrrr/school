@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Events{% endblock %}
+
+{% block body %}
+    <div class="events-header">
+        <h1>События и ивенты</h1>
+        <!-- Кнопка переключения формы -->
+        <button type="button" class="btn-toggle" id="toggleFormBtn">+ Добавить событие</button>
+    </div>
+
+    <!-- Форма создания (скрыта по умолчанию через класс is-hidden) -->
+    <div class="event-form-card is-hidden" id="eventForm">
+        <form action="/events" method="POST">
+            <input type="text" name="title" class="form-input" placeholder="Заголовок события..." required>
+            
+            <textarea name="text" class="form-textarea" placeholder="Основной текст сообщения..." required></textarea>
+            
+            <button type="submit" class="btn-submit">Опубликовать на сайт</button>
+        </form>
+    </div>
+
+    <!-- Лента постов -->
+    <div class="posts-list">
+        <h2>Список публикаций</h2>
+
+        {% for p in posts %}
+            <div class="post-card">
+                <h3>{{ p.title }}</h3>
+                <p>{{ p.text }}</p>
+            </div>
+        {% else %}
+            <p class="no-posts">Публикаций пока нет.</p>
+        {% endfor %}
+    </div>
+
+    <!-- Скрипт для плавной анимации скрытия/открытия -->
+    <script>
+        const toggleBtn = document.getElementById('toggleFormBtn');
+        const formCard = document.getElementById('eventForm');
+
+        toggleBtn.addEventListener('click', () => {
+            formCard.classList.toggle('is-hidden');
+            
+            if (formCard.classList.contains('is-hidden')) {
+                toggleBtn.textContent = '+ Добавить событие';
+            } else {
+                toggleBtn.textContent = '✕ Закрыть форму';
+            }
+        });
+    </script>
+{% endblock %}

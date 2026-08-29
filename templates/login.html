@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Вход{% endblock %}
+
+{% block body %}
+<div class="welcome-container">
+    <div class="welcome-card">
+        <h2>Вход в аккаунт</h2>
+        <form action="/login" method="POST" style="display: flex; flex-direction: column; gap: 15px; margin-top: 20px;">
+            <input type="text" name="username" class="form-input" placeholder="Логин" required>
+            <input type="password" name="password" class="form-input" placeholder="Пароль" required>
+            <button type="submit" class="btn-submit">Войти</button>
+        </form>
+        <p style="margin-top: 15px;"><a href="/register" style="color: #fff;">Ещё нет аккаунта? Зарегистрироваться</a></p>
+    </div>
+</div>
+{% endblock %}

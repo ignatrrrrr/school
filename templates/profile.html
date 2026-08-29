@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Мой Профиль{% endblock %}
+
+{% block body %}
+<div class="welcome-container">
+    <div class="welcome-card" style="text-align: left;">
+        <h2>Профиль: {{ user.username }}</h2>
+        <p style="color: #aaa; margin-bottom: 20px;">Роль: <b>{{ user.role }}</b></p>
+
+        <h3>О себе:</h3>
+        <p style="margin-bottom: 20px; font-style: italic;">"{{ user.bio }}"</p>
+
+        <hr style="border-color: rgba(255,255,255,0.1); margin-bottom: 20px;">
+
+        <h4>Обновить описание:</h4>
+        <form action="/profile" method="POST" style="margin-top: 10px;">
+            <textarea name="bio" class="form-textarea" placeholder="Расскажите о себе, своих увлечениях..." required>{{ user.bio }}</textarea>
+            <button type="submit" class="btn-submit" style="margin-top: 15px;">Сохранить описание</button>
+        </form>
+
+        <br>
+        <a href="{{ url_for('logout') }}" style="color: #ff6b6b; text-decoration: none; font-weight: bold;">Выйти из аккаунта</a>
+    </div>
+</div>
+{% endblock %}
