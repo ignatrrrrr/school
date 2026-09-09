@@ -1,10 +1,111 @@
 {% extends "base.html" %}
 
-{% block title %}
-    <title>Home</title>
-{% endblock %}
+{% block title %}Главная — Школа №21{% endblock %}
 
 {% block body %}
-    <h1>Добро пожаловать!</h1>
-    <p>удачного дня в школе!👨‍🎓</p>
+<div class="home-container">
+    
+    <!-- Приветственный блок -->
+    <div class="card">
+        {% if user %}
+            <h1 style="margin: 0 0 10px 0;">Привет, {{ user.username }}! 👋</h1>
+            <p style="margin: 0; color: #e0e0e0; font-size: 1.05em;">Рады видеть тебя на портале. Ознакомься с расписанием звонков и свежими новостями.</p>
+        {% else %}
+            <h1 style="margin: 0 0 10px 0;">Добро пожаловать на портал Школы №21! 🎓</h1>
+            <p style="margin: 0; color: #e0e0e0; font-size: 1.05em;">Авторизуйтесь, чтобы получить доступ к профилю и чату.</p>
+        {% endif %}
+    </div>
+
+    <!-- Две колонки: Расписание и Новости -->
+    <div class="home-grid">
+        
+        <!-- Блок: Расписание звонков -->
+        <div class="card">
+            <h2 class="card-title">🔔 Расписание звонков</h2>
+            
+            <div class="shift-buttons">
+                <button type="button" class="btn-shift active" id="shift1Btn">1 смена</button>
+                <button type="button" class="btn-shift inactive" id="shift2Btn">2 смена</button>
+            </div>
+
+            <!-- Таблица 1 смены -->
+            <table id="shift1Table" class="schedule-table">
+                <thead>
+                    <tr>
+                        <th>Урок</th>
+                        <th>Время</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>1 урок</td><td>08:00 – 08:45</td></tr>
+                    <tr><td>2 урок</td><td>08:50 – 09:35</td></tr>
+                    <tr><td>3 урок</td><td>09:40 – 10:25</td></tr>
+                    <tr class="break-row"><td colspan="2">☕ Перемена (10 минут)</td></tr>
+                    <tr><td>4 урок</td><td>10:35 – 11:20</td></tr>
+                    <tr><td>5 урок</td><td>11:25 – 12:10</td></tr>
+                    <tr><td>6 урок</td><td>12:15 – 13:00</td></tr>
+                    <tr><td>7 урок</td><td>13:05 – 13:50</td></tr>
+                </tbody>
+            </table>
+
+            <!-- Таблица 2 смены -->
+            <table id="shift2Table" class="schedule-table" style="display: none;">
+                <thead>
+                    <tr>
+                        <th>Урок</th>
+                        <th>Время</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>1 урок</td><td>14:00 – 14:45</td></tr>
+                    <tr><td>2 урок</td><td>14:50 – 15:35</td></tr>
+                    <tr><td>3 урок</td><td>15:40 – 16:25</td></tr>
+                    <tr class="break-row"><td colspan="2">☕ Перемена (10 минут)</td></tr>
+                    <tr><td>4 урок</td><td>16:35 – 17:20</td></tr>
+                    <tr><td>5 урок</td><td>17:25 – 18:10</td></tr>
+                    <tr><td>6 урок</td><td>18:15 – 19:00</td></tr>
+                    <tr><td>7 урок</td><td>19:05 – 19:50</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Блок: Последние новости -->
+        <div class="card">
+            <h2 class="card-title">📢 Последние события</h2>
+            {% if posts %}
+                {% for p in posts %}
+                    <div class="news-item">
+                        <h4 class="news-item-title">{{ p.title }}</h4>
+                        <p class="news-item-text">{{ p.text[:100] }}...</p>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p style="color: #bbb; margin-top: 15px;">Событий пока нет.</p>
+            {% endif %}
+            <a href="{{ url_for('events') }}" class="btn-news-link">Перейти к новостям</a>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    const btn1 = document.getElementById('shift1Btn');
+    const btn2 = document.getElementById('shift2Btn');
+    const table1 = document.getElementById('shift1Table');
+    const table2 = document.getElementById('shift2Table');
+
+    btn1.addEventListener('click', () => {
+        table1.style.display = 'table';
+        table2.style.display = 'none';
+        btn1.className = 'btn-shift active';
+        btn2.className = 'btn-shift inactive';
+    });
+
+    btn2.addEventListener('click', () => {
+        table1.style.display = 'none';
+        table2.style.display = 'table';
+        btn2.className = 'btn-shift active';
+        btn1.className = 'btn-shift inactive';
+    });
+</script>
 {% endblock %}

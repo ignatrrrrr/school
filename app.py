@@ -1,3 +1,4 @@
+from datetime import datetime, timedelta
 from flask import Flask, render_template, request, redirect, url_for, session
 from flask_sqlalchemy import SQLAlchemy
 from werkzeug.security import generate_password_hash, check_password_hash
@@ -22,15 +23,34 @@ class Post(db.Model):
     title = db.Column(db.String(100), nullable=False)
     text = db.Column(db.Text, nullable=False)
 
+class ChatMessage(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)
+    text = db.Column(db.Text, nullable=False)
+    timestamp = db.Column(db.DateTime, default=datetime.utcnow)
+
+    # Связь с моделью User для получения имени отправителя
+    user = db.relationship('User', backref=db.backref('messages', lazy=True))
+
+
 # --- ГЛАВНАЯ И ОБЫЧНЫЕ СТРАНИЦЫ ---
+
+# 1. Приветственная страница (самая первая при заходе на сайт)
 @app.route('/')
 @app.route('/index')
 def index():
     return render_template('index.html')
 
+# 2. Внутренняя главная страница школы (с расписанием и новостями)
 @app.route('/home')
 def home():
-    return render_template('home.html')
+    latest_posts = Post.query.order_by(Post.id.desc()).limit(3).all()
+    
+    current_user = None
+    if 'user_id' in session:
+        current_user = User.query.get(session['user_id'])
+        
+    return render_template('home.html', posts=latest_posts, user=current_user)
 
 # --- СТРАНИЦА НОВОСТЕЙ И ИВЕНТОВ ---
 @app.route('/events', methods=['GET', 'POST'])
@@ -55,6 +75,7 @@ def delete_post(post_id):
     db.session.delete(post_to_delete)
     db.session.commit()
     return redirect(url_for('events'))
+
 
 # --- АККАУНТ И АВТОРИЗАЦИЯ ---
 @app.route('/register', methods=['GET', 'POST'])
@@ -109,10 +130,35 @@ def profile():
         return redirect(url_for('profile'))
         
     return render_template('profile.html', user=user)
+
+
 # --- СТРАНИЦА ДНЕВНИКА ---
 @app.route('/diaries')
 def diaries():
     return render_template('diaries.html')
+
+
+# --- ЧАТ С АВТООЧИСТКОЙ СТАРЫХ СООБЩЕНИЙ ---
+@app.route('/chat', methods=['GET', 'POST'])
+def chat():
+    if 'user_id' not in session:
+        return redirect(url_for('login'))
+
+    # ⏰ АВТООЧИСТКА: Находим и удаляем все сообщения старше 5 часов
+    time_threshold = datetime.utcnow() - timedelta(hours=5)
+    ChatMessage.query.filter(ChatMessage.timestamp < time_threshold).delete()
+    db.session.commit()
+
+    if request.method == 'POST':
+        message_text = request.form.get('text')
+        if message_text and message_text.strip():
+            new_msg = ChatMessage(user_id=session['user_id'], text=message_text.strip())
+            db.session.add(new_msg)
+            db.session.commit()
+        return redirect(url_for('chat'))
+
+    messages = ChatMessage.query.order_by(ChatMessage.timestamp.asc()).all()
+    return render_template('chat.html', messages=messages)
 
 
 # --- ЗАПУСК ПРИЛОЖЕНИЯ ---
@@ -120,4 +166,3 @@ if __name__ == '__main__':
     with app.app_context():
         db.create_all()
     app.run(debug=True)
-

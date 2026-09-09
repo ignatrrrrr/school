@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Школьный чат{% endblock %}
+
+{% block body %}
+<div class="welcome-container">
+    <div class="welcome-card" style="max-width: 700px; margin: 0 auto; text-align: left;">
+        <h2>💬 Общий школьный чат</h2>
+        <p style="color: #aaa; margin-bottom: 15px;">Общайтесь с одноклассниками и учителями в реальном времени!</p>
+
+        <!-- Окно сообщений -->
+        <div class="chat-box" style="background: rgba(0, 0, 0, 0.2); border-radius: 8px; padding: 15px; max-height: 400px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; margin-bottom: 15px;">
+            {% for msg in messages %}
+                <div class="chat-message" style="background: rgba(255, 255, 255, 0.05); padding: 8px 12px; border-radius: 6px;">
+                    <strong style="color: #4da6ff;">{{ msg.user.username }}</strong>
+                    <span style="font-size: 0.8em; color: #888; margin-left: 8px;">
+                        {{ msg.timestamp.strftime('%H:%M') }}
+                    </span>
+                    <p style="margin: 5px 0 0 0; word-break: break-word;">{{ msg.text }}</p>
+                </div>
+            {% else %}
+                <p style="color: #aaa; text-align: center;">Сообщений пока нет. Напишите первым!</p>
+            {% endfor %}
+        </div>
+
+        <!-- Форма отправки -->
+        <form action="/chat" method="POST" style="display: flex; gap: 10px;">
+            <input type="text" name="text" class="form-input" placeholder="Напишите сообщение..." required style="flex-grow: 1;">
+            <button type="submit" class="btn-submit" style="width: auto; padding: 0 20px;">Отправить</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    // Автоматическая прокрутка чата вниз к последним сообщениям
+    const chatBox = document.querySelector('.chat-box');
+    if (chatBox) {
+        chatBox.scrollTop = chatBox.scrollHeight;
+    }
+</script>
+{% endblock %}

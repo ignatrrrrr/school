@@ -11,18 +11,19 @@
     <header class="header">
         <div class="logo">Школа №21</div>
         <nav class="nav-buttons">
-            <a href="{{ url_for('home') }}" class="btn">Home</a>
+            <a href="{{ url_for('home') }}" class="btn">главная страница</a>
             
             <!-- Динамическая ссылка на профиль или вход -->
             {% if session.get('user_id') %}
-                <a href="{{ url_for('profile') }}" class="btn">Account ({{ session.get('username') }})</a>
+                <a href="{{ url_for('profile') }}" class="btn">профиль ({{ session.get('username') }})</a>
             {% else %}
-                <a href="{{ url_for('login') }}" class="btn">Account</a>
+                <a href="{{ url_for('login') }}" class="btn">профиль</a>
             {% endif %}
 
-            <a href="{{ url_for('events') }}" class="btn">News and events</a>
-            <a href="#" class="btn">Teachers</a>
-            <a href="{{ url_for('diaries') }}" class="btn">diaries</a>
+            <a href="{{ url_for('events') }}" class="btn">Новости и события</a>
+            <a href="{{ url_for('chat') }}" class="btn">Чат</a> <!-- Кнопка чата -->
+            <a href="#" class="btn">Учителя</a>
+            <a href="{{ url_for('diaries') }}" class="btn">Дневники</a>
         </nav>
     </header>
 
